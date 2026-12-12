@@ -1,0 +1,339 @@
+{
+  "name": "sdg-indicators",
+  "title": "Sustainable Development Goals: Targets, Indicators and Data Series",
+  "description": "The UN Sustainable Development Goals as a set of tables: the 17 goals, 169 targets and 234 unique indicators of the official framework (as refined in 2026), with the 713 data series the UN SDG Global Database uses to track them. 24 of the 169 targets had a deadline that has already passed: 21 were due by 2020.",
+  "status": "structured",
+  "version": "2026.12.0",
+  "keywords": [
+    "sustainable development goals",
+    "SDG indicators list",
+    "SDG targets",
+    "list of SDG indicators",
+    "global indicator framework",
+    "SDG series codes",
+    "UN SDG Global Database",
+    "2030 Agenda",
+    "SDG 17 goals 169 targets",
+    "SDG indicator codes",
+    "SDG metadata",
+    "SDG tracker"
+  ],
+  "licenses": [
+    {
+      "name": "other-attribution",
+      "title": "United Nations: the SDG framework, published as the SDG Knowledge Organization System, \"is made available free of charge and may be copied freely, duplicated and further distributed with the following citation: © United Nations, 2023, http://metadata.un.org/sdg/\". Texts are from UN General Assembly resolutions A/RES/70/1 and A/RES/71/313. Series codes and descriptions are reference metadata from the UN SDG API, credited to UN DESA, SDG Global Database.",
+      "path": "https://research.un.org/en/thesaurus/downloads"
+    }
+  ],
+  "sources": [
+    {
+      "title": "UN Statistics Division, Global indicator framework for the SDGs and targets of the 2030 Agenda (A/RES/71/313 annex), after the 2026 refinement, English (xlsx)",
+      "path": "https://unstats.un.org/sdgs/indicators/Global-Indicator-Framework-after-2026-refinement-English.xlsx"
+    },
+    {
+      "title": "UN DESA, SDG Global Database API: series list, current release (2026.Q3.G.01)",
+      "path": "https://unstats.un.org/sdgapi/v1/sdg/Series/List?allreleases=false"
+    },
+    {
+      "title": "UN SDG indicators list page",
+      "path": "https://unstats.un.org/sdgs/indicators/indicators-list/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-13"
+  },
+  "resources": [
+    {
+      "path": "data/sdg-goals.csv",
+      "name": "goals",
+      "title": "The 17 goals, with counts of targets, indicators and data series",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "goal"
+        ],
+        "fields": [
+          {
+            "name": "goal",
+            "type": "integer",
+            "description": "Goal number, 1 to 17."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Goal as worded in the 2030 Agenda."
+          },
+          {
+            "name": "targets",
+            "type": "integer",
+            "description": "Number of targets under the goal."
+          },
+          {
+            "name": "indicators",
+            "type": "integer",
+            "description": "Number of indicators listed under the goal (an indicator repeated under another goal counts in both)."
+          },
+          {
+            "name": "data_series",
+            "type": "integer",
+            "description": "Number of distinct SDG Global Database series linked to the goal's indicators."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/sdg-targets.csv",
+      "name": "targets",
+      "title": "The 169 targets",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "target"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "goal",
+            "reference": {
+              "resource": "goals",
+              "fields": "goal"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "name": "target",
+            "type": "string",
+            "description": "Target code, e.g. 1.1 or 1.a (lettered targets are means of implementation)."
+          },
+          {
+            "name": "goal",
+            "type": "integer",
+            "description": "Goal number."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "Target as worded in the 2030 Agenda."
+          },
+          {
+            "name": "deadline_year",
+            "type": "year",
+            "description": "Latest year the target text sets with \"by\" or \"through\" (e.g. \"By 2030, ...\"); blank if the text gives none."
+          },
+          {
+            "name": "milestone_year",
+            "type": "year",
+            "description": "An earlier year the same target sets, where it sets two (e.g. 2.2: by 2025 for stunting and wasting, by 2030 overall)."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/sdg-indicators.csv",
+      "name": "indicators",
+      "title": "The indicators: 251 listings of 234 unique indicators",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "indicator"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "target",
+            "reference": {
+              "resource": "targets",
+              "fields": "target"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "name": "indicator",
+            "type": "string",
+            "description": "Indicator number, e.g. 1.1.1."
+          },
+          {
+            "name": "target",
+            "type": "string",
+            "description": "Target code."
+          },
+          {
+            "name": "goal",
+            "type": "integer",
+            "description": "Goal number."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "Indicator as worded in the framework."
+          },
+          {
+            "name": "unsd_code",
+            "type": "string",
+            "description": "UN Statistics Division indicator code; the same code under two numbers means the same indicator."
+          },
+          {
+            "name": "same_indicator_as",
+            "type": "string",
+            "description": "Other numbers under which the same indicator is listed, separated by semicolons: same UNSD code, plus 13.2.1 and 13.b.1, which the UN counts as one indicator with a slight amendment."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/sdg-series.csv",
+      "name": "series",
+      "title": "The 713 data series in the SDG Global Database (release 2026.Q3)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "series"
+        ],
+        "fields": [
+          {
+            "name": "series",
+            "type": "string",
+            "description": "Series code, as used by the SDG Global Database and its API."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "What the series measures, with its unit."
+          },
+          {
+            "name": "indicators",
+            "type": "string",
+            "description": "Indicators the series tracks, separated by semicolons."
+          },
+          {
+            "name": "release",
+            "type": "string",
+            "description": "SDG Global Database release."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/sdg-series-indicators.csv",
+      "name": "series-indicators",
+      "title": "Which series track which indicator (one row per pair)",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "series",
+          "indicator"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "series",
+            "reference": {
+              "resource": "series",
+              "fields": "series"
+            }
+          },
+          {
+            "fields": "indicator",
+            "reference": {
+              "resource": "indicators",
+              "fields": "indicator"
+            }
+          }
+        ],
+        "fields": [
+          {
+            "name": "series",
+            "type": "string",
+            "description": "Series code."
+          },
+          {
+            "name": "indicator",
+            "type": "string",
+            "description": "Indicator number."
+          },
+          {
+            "name": "in_current_framework",
+            "type": "string",
+            "description": "yes if the indicator number is in the 2026 framework."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/sdg-target-deadlines.csv",
+      "name": "target-deadlines",
+      "title": "Targets by deadline year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "deadline"
+        ],
+        "fields": [
+          {
+            "name": "deadline",
+            "type": "string",
+            "description": "Deadline year set in the target text, or no date."
+          },
+          {
+            "name": "targets",
+            "type": "integer",
+            "description": "Number of targets."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "target-deadlines",
+      "title": "24 of the 169 SDG targets were due before 2026",
+      "description": "Targets of the Sustainable Development Goals by the deadline their text sets. 21 targets were due by 2020, one by 2017 and two by 2025; 59 are due by 2030 and 86 set no year.",
+      "resourceName": "target-deadlines",
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 300,
+        "mark": {
+          "type": "bar",
+          "tooltip": true
+        },
+        "encoding": {
+          "x": {
+            "field": "deadline",
+            "type": "ordinal",
+            "sort": [
+              "2017",
+              "2020",
+              "2025",
+              "2030",
+              "no date"
+            ],
+            "title": "Deadline set in the target text",
+            "axis": {
+              "labelAngle": 0
+            }
+          },
+          "y": {
+            "field": "targets",
+            "type": "quantitative",
+            "title": "Number of targets"
+          },
+          "color": {
+            "condition": {
+              "test": "datum.deadline < '2026'",
+              "value": "#b45309"
+            },
+            "value": "#94a3b8"
+          }
+        }
+      }
+    }
+  ]
+}
