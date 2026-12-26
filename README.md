@@ -12,7 +12,7 @@ In 2015 the UN's members adopted the Sustainable Development Goals: 17 goals and
 - `data/sdg-goals.csv`: the 17 goals, with how many targets, indicators and data series each has.
 - `data/sdg-targets.csv`: the 169 targets, with the deadline year their text sets and any earlier milestone year.
 - `data/sdg-indicators.csv`: the 251 indicator listings (234 unique), with the UN Statistics Division code and the other numbers under which the same indicator is listed.
-- `data/sdg-series.csv`: the 713 data series in the SDG Global Database (release 2026.Q3), with what each measures and the indicators it tracks. Use the series code to get the numbers from the [SDG Global Database](https://unstats.un.org/sdgs/dataportal) or its API.
+- `data/sdg-series.csv`: the 713 data series in the SDG Global Database (release 2026.Q4), with what each measures and the indicators it tracks. Use the series code to get the numbers from the [SDG Global Database](https://unstats.un.org/sdgs/dataportal) or its API.
 - `data/sdg-series-indicators.csv`: one row per series and indicator pair (779), for joins.
 - `data/sdg-target-deadlines.csv`: targets counted by deadline year.
 
@@ -23,7 +23,7 @@ In 2015 the UN's members adopted the Sustainable Development Goals: 17 goals and
 
 ## Source and licence
 
-Goals, targets and indicators: UN Statistics Division, [Global indicator framework for the Sustainable Development Goals and targets of the 2030 Agenda](https://unstats.un.org/sdgs/indicators/indicators-list/), the annex of General Assembly resolution A/RES/71/313 as refined by the UN Statistical Commission in 2026 ([English xlsx](https://unstats.un.org/sdgs/indicators/Global-Indicator-Framework-after-2026-refinement-English.xlsx)). Series: UN DESA, [SDG Global Database](https://unstats.un.org/sdgs/dataportal), series list from its API (`https://unstats.un.org/sdgapi/v1/sdg/Series/List?allreleases=false`, release 2026.Q3.G.01). Both retrieved 13 December 2026 and archived in `archive/`.
+Goals, targets and indicators: UN Statistics Division, [Global indicator framework for the Sustainable Development Goals and targets of the 2030 Agenda](https://unstats.un.org/sdgs/indicators/indicators-list/), the annex of General Assembly resolution A/RES/71/313 as refined by the UN Statistical Commission in 2026 ([English xlsx](https://unstats.un.org/sdgs/indicators/Global-Indicator-Framework-after-2026-refinement-English.xlsx)). Series: UN DESA, [SDG Global Database](https://unstats.un.org/sdgs/dataportal), series list from its API (`https://unstats.un.org/sdgapi/v1/sdg/Series/List?allreleases=false`, release 2026.Q4.G.01). Retrieved 13 December 2026 (framework) and 26 December 2026 (series) and archived in `archive/`.
 
 Terms. The goal, target and indicator texts are those of UN General Assembly resolutions A/RES/70/1 (2015) and A/RES/71/313 (2017), as refined by the Statistical Commission. The UN publishes the same framework in machine-readable form as the SDG Knowledge Organization System, which, in the UN's [words](https://research.un.org/en/thesaurus/downloads), "is made available free of charge and may be copied freely, duplicated and further distributed with the following citation: © United Nations, 2023, http://metadata.un.org/sdg/". The indicator workbook and the SDG API state no terms of their own beyond the UN website's general terms; the series list used here is reference metadata (codes and short descriptions), credited to UN DESA, SDG Global Database.
 
@@ -31,4 +31,4 @@ Changes made here: one table per level, footnote markers removed from three text
 
 ## Upkeep
 
-Frozen snapshot retrieved on 13 December 2026: the framework after the 2026 refinement and the series of SDG Global Database release 2026.Q3. `scripts/build.py` rebuilds every CSV from `archive/`.
+Frozen snapshot: the framework after the 2026 refinement, retrieved on 13 December 2026, and the series list, retrieved on 26 December 2026, of SDG Global Database release 2026.Q4. `scripts/build.py` rebuilds every CSV from `archive/`.

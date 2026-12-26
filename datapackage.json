@@ -1,7 +1,7 @@
 {
   "name": "sdg-indicators",
   "title": "Sustainable Development Goals: Targets, Indicators and Data Series",
-  "description": "The UN Sustainable Development Goals as a set of tables: the 17 goals, 169 targets and 234 unique indicators of the official framework (as refined in 2026), with the 713 data series the UN SDG Global Database uses to track them. 24 of the 169 targets had a deadline that has already passed: 21 were due by 2020.",
+  "description": "24 of the 169 targets in the UN Sustainable Development Goals had a deadline that has already passed: 21 were due by 2020. The 17 goals, 169 targets and 234 unique indicators of the official framework (as refined in 2026) as a set of tables, with the 713 data series the UN SDG Global Database uses to track them.",
   "status": "structured",
   "version": "2026.12.0",
   "keywords": [
@@ -31,7 +31,7 @@
       "path": "https://unstats.un.org/sdgs/indicators/Global-Indicator-Framework-after-2026-refinement-English.xlsx"
     },
     {
-      "title": "UN DESA, SDG Global Database API: series list, current release (2026.Q3.G.01)",
+      "title": "UN DESA, SDG Global Database API: series list, current release (2026.Q4.G.01)",
       "path": "https://unstats.un.org/sdgapi/v1/sdg/Series/List?allreleases=false"
     },
     {
@@ -41,7 +41,7 @@
   ],
   "upkeep": {
     "mode": "frozen",
-    "snapshot": "2026-12-13"
+    "snapshot": "2026-12-26"
   },
   "resources": [
     {
@@ -187,7 +187,7 @@
     {
       "path": "data/sdg-series.csv",
       "name": "series",
-      "title": "The 713 data series in the SDG Global Database (release 2026.Q3)",
+      "title": "The 713 data series in the SDG Global Database (release 2026.Q4)",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
