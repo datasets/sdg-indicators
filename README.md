@@ -1,4 +1,4 @@
-In 2015 the UN's members adopted the Sustainable Development Goals: 17 goals and 169 targets, most due by 2030, measured since 2017 by a framework that now has 234 indicators. 24 of those targets had deadlines that have already passed: 21 were due by 2020, among them halving road deaths and ending overfishing. This dataset puts the whole framework, as refined in 2026, into tables you can join, with the 713 data series the UN's SDG Global Database uses to measure progress, so you can go from a goal to the series codes that hold its numbers.
+In 2015 the UN's members adopted the Sustainable Development Goals, an agenda for 2030: 17 goals and 169 targets, measured since 2017 by a framework that now has 234 indicators. 24 of those targets had deadlines that have already passed: 21 were due by 2020, among them halving road deaths and ending overfishing. This dataset puts the whole framework, as refined in 2026, into tables you can join, with the 713 data series the UN's SDG Global Database uses to measure progress, so you can go from a goal to the series codes that hold its numbers.
 
 ## What stands out
 
